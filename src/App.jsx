@@ -3,6 +3,7 @@ import React from "react";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import ClinicStatusBanner from "./components/ClinicStatusBanner";
+import WaitingRoomDice from "./components/WaitingRoomDice";
 
 function App() {
 
@@ -38,6 +39,7 @@ function App() {
       <main className="tm-container" id="dashboard">
 
         <ClinicStatusBanner />
+        <WaitingRoomDice /><br />
         {/* ZONE 2 : KPI CARDS */}
         <section className="tm-kpi-grid">
 
