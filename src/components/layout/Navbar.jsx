@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from "react";
+import ClinicClock from "../clinic/ClinicClock";
 
 function Navbar() {
   const [now, setNow] = useState(new Date());
@@ -81,6 +82,7 @@ function Navbar() {
           </a>
         ))}
       </nav>
+      <ClinicClock />
     </header>
   );
 }
