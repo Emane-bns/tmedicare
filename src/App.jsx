@@ -3,10 +3,10 @@ import React, { useState } from "react";
 
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
-import ClinicStatusBanner from "./components/ClinicStatusBanner";
+import ClinicStatusBanner from "./components/clinic/ClinicStatusBanner";
 
 import DoctorCard from "./components/doctors/DoctorCard";
-import WaitingRoomDice from "./components/WaitingRoomDice";
+import WaitingRoomDice from "./components/clinic/WaitingRoomDice";
 
 
 
