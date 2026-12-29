@@ -81,9 +81,6 @@ function Navbar() {
           </a>
         ))}
       </nav>
-
-
-
     </header>
   );
 }
