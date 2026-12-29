@@ -5,7 +5,6 @@ import ClinicClock from "../clinic/ClinicClock";
 function Navbar() {
   const [now, setNow] = useState(new Date());
 
-  // Actualisation chaque seconde
   useEffect(() => {
     const timer = setInterval(() => {
       setNow(new Date());
@@ -14,16 +13,6 @@ function Navbar() {
     return () => clearInterval(timer);
   }, []);
 
-  // Heure réelle du Maroc
-  const time = new Intl.DateTimeFormat("fr-FR", {
-    timeZone: "Africa/Casablanca",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  }).format(now);
-
-  // Récupération de l'heure pour déterminer le mode
   const hour = Number(
     new Intl.DateTimeFormat("en-GB", {
       timeZone: "Africa/Casablanca",
@@ -31,20 +20,10 @@ function Navbar() {
       hourCycle: "h23",
     })
       .formatToParts(now)
-      .find((part) => part.type === "hour").value
+      .find(part => part.type === "hour").value
   );
 
-  // Mode Jour : 06h - 17h59
-  const isDay = hour >= 6 && hour < 18;
-
-  const currentDate = new Intl.DateTimeFormat("fr-FR", {
-    timeZone: "Africa/Casablanca",
-    weekday: "long",
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  }).format(now);
-
+  const isNightShift = hour < 6 || hour >= 18;
   const links = [
     { label: "Tableau de bord", href: "#dashboard" },
     { label: "Médecins", href: "#doctors" },
@@ -82,7 +61,7 @@ function Navbar() {
           </a>
         ))}
       </nav>
-      <ClinicClock />
+      <ClinicClock isNightShift={isNightShift}/>
     </header>
   );
 }
