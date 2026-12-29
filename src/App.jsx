@@ -1,8 +1,11 @@
 import React from "react";
 
+
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import ClinicStatusBanner from "./components/ClinicStatusBanner";
+import DoctorCard from "./components/doctors/DoctorCard";
+import { useState } from "react";
 
 function App() {
 
@@ -29,6 +32,57 @@ function App() {
     },
   ];
 
+
+const [doctors, setDoctors] = useState([
+  {
+    id: 1,
+    name: "Dr. Salma Benali",
+    specialty: "Cardiologie",
+    box: 1,
+    fee: 350,
+    photo: "",
+    available: true
+  },
+  {
+    id: 2,
+    name: "Dr. Youssef El Amrani",
+    specialty: "Pédiatrie",
+    box: 2,
+    fee: 300,
+    photo: "",
+    available: true
+  },
+  {
+    id: 3,
+    name: "Dr. Nadia Tazi",
+    specialty: "Dermatologie",
+    box: 3,
+    fee: 250,
+    photo: "",
+    available: false
+  },
+  {
+    id: 4,
+    name: "Dr. Karim Idrissi",
+    specialty: "Médecine générale",
+    box: 4,
+    fee: 200,
+    photo: "",
+    available: true
+  }
+]);
+
+const handleToggleAvailability = (id) => {
+  setDoctors((prevDoctors) =>
+    prevDoctors.map((doctor) =>
+      doctor.id === id
+        ? { ...doctor, available: !doctor.available }
+        : doctor
+    )
+  );
+};
+
+
   return (
     <div className="tm-app">
 
@@ -52,6 +106,23 @@ function App() {
           ))}
 
         </section>
+
+<section className="tm-panel" id="doctors">
+  <div className="tm-panel-header">
+    <h2>ZONE 3 : Annuaire des Médecins</h2>
+  </div>
+
+  <div className="tm-doctors-grid">
+    {doctors.map((doctor) => (
+      <DoctorCard
+        key={doctor.id}
+        doctor={doctor}
+        onToggleAvailability={handleToggleAvailability}
+      />
+    ))}
+  </div>
+</section>
+
 
       </main>
 
