@@ -82,22 +82,7 @@ function Navbar() {
         ))}
       </nav>
 
-      {/* Horloge Live */}
-      <div className="tm-clock-widget">
 
-        <div className="tm-clock-info">
-          <span className="tm-live-dot"></span>
-
-          <strong>Horloge Live : {time}</strong>
-
-          <small>{currentDate}</small>
-
-          <span className={isDay ? "tm-day-mode" : "tm-night-mode"}>
-            {isDay ? "☀ Mode Jour" : "☾ Garde de Nuit"}
-          </span>
-        </div>
-
-      </div>
 
     </header>
   );
